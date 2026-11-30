@@ -12,6 +12,7 @@
         <a href="#" class="brand">M.C Son<span class="dot">.</span>dev</a>
         <nav class="nav-links">
             <a href="#bento">About</a>
+            <a href="#principles">Principles</a>
             <a href="#projects">Projects</a>
             <a href="#contact">Contact</a>
         </nav>
@@ -19,16 +20,15 @@
 </header>
 
 <main class="container">
-    <!-- Hero & Bento Grid 섹션 -->
+    <!-- About & Bento Grid 섹션 -->
     <section id="bento" class="bento-section">
         <div class="bento-grid">
-            <!-- 1. 왼쪽: 내 프로필 카드 (1칸) -->
-            <div class="bento-card profile-card">
+            <!-- 1. 왼쪽: 프로필 카드 (클릭 시 HUD 오버레이 오픈) -->
+            <div id="profile-card-trigger" class="bento-card profile-card" role="button" tabindex="0">
                 <div class="profile-top">
-                    <img src="images/profile.jpg" alt="프로필 사진" class="profile-img">
+                    <img src="images/profile.jpg" alt="손명찬 프로필 사진" class="profile-img">
                     <div>
-                        <div class="card-label">PROFILE</div>
-                        <h3 class="profile-name">손명찬 <span class="profile-age">(만 22세)</span></h3>
+                        <h3 class="profile-name">손명찬 <span class="profile-age">만 22세</span></h3>
                         <p class="profile-role">Web Full-Stack Developer</p>
                     </div>
                 </div>
@@ -40,66 +40,115 @@
                 </ul>
             </div>
 
-            <!-- 2. 오른쪽: 메인 소개 카드 (2칸) -->
+            <!-- 2. 오른쪽: 메인 소개 카드 -->
             <div class="bento-card hero-card">
-                <span class="badge">Available for Hire · 신입 웹 개발자</span>
-                <h1>탄탄한 백엔드 로직 위에<br><span class="gradient-text">직관적인 웹 경험</span>을 설계합니다.</h1>
-                <p>
-                    Java와 Spring 기반의 안정적인 서버 구조와 RDBMS 데이터 모델링을 다루며,
-                    바닐라 JavaScript와 모던 웹 표준으로 사용자와 맞닿는 인터페이스를 구현합니다.
-                </p>
-                <div class="hero-actions">
-                    <a href="#projects" class="btn btn-primary">프로젝트 살펴보기</a>
-                    <a href="https://github.com/mcson3" target="_blank" class="btn btn-ghost">GitHub ↗</a>
+                <div class="hero-top">
+                    <h1>기본기에 충실한 서버와<br>군더더기 없는 웹 인터페이스를 만듭니다.</h1>
+                    <p>
+                        Java와 Spring 기반의 백엔드 아키텍처와 RDBMS 데이터 모델링을 다룹니다.
+                        화면 너머의 데이터 정합성과 예외 처리를 먼저 고민하며, 사용자가 직관적으로 이해할 수 있는 간결한 흐름을 구현합니다.
+                    </p>
+                </div>
+
+                <div>
+                    <div class="hero-metrics">
+                        <div class="metric-item">
+                            <span class="metric-label">Core Stack</span>
+                            <span class="metric-value">Java · Spring · MySQL</span>
+                        </div>
+                        <div class="metric-item">
+                            <span class="metric-label">Focus</span>
+                            <span class="metric-value">백엔드 설계 & 데이터 정합성</span>
+                        </div>
+                        <div class="metric-item">
+                            <span class="metric-label">Status</span>
+                            <span class="metric-value">신입 웹 개발자 구직 중</span>
+                        </div>
+                    </div>
+
+                    <div class="hero-actions">
+                        <a href="#projects" class="btn btn-primary">프로젝트 보기</a>
+                        <a href="https://github.com/mcson3" target="_blank" class="btn btn-ghost">GitHub ↗</a>
+                    </div>
                 </div>
             </div>
 
             <!-- 기술 스택 카드 1: Backend -->
             <div class="bento-card">
-                <div class="card-label">01 / BACKEND</div>
+                <div class="card-label">Backend</div>
                 <h3>Server & Runtime</h3>
                 <div class="chip-group">
-                    <span class="chip">Java</span>
-                    <span class="chip">Spring Boot</span>
-                    <span class="chip">Spring MVC</span>
-                    <span class="chip">JSP / Servlet</span>
-                    <span class="chip">Node.js</span>
+                    <span class="chip chip-java">Java</span>
+                    <span class="chip chip-spring">Spring Boot</span>
+                    <span class="chip chip-spring">Spring MVC</span>
+                    <span class="chip chip-jsp">JSP / Servlet</span>
+                    <span class="chip chip-node">Node.js</span>
                 </div>
             </div>
 
             <!-- 기술 스택 카드 2: Database -->
             <div class="bento-card">
-                <div class="card-label">02 / DATABASE</div>
+                <div class="card-label">Database</div>
                 <h3>Data & Persistence</h3>
                 <div class="chip-group">
-                    <span class="chip">MySQL</span>
-                    <span class="chip">Oracle DB</span>
-                    <span class="chip">MyBatis</span>
-                    <span class="chip">SQL Tuning</span>
+                    <span class="chip chip-mysql">MySQL</span>
+                    <span class="chip chip-oracle">Oracle DB</span>
+                    <span class="chip chip-mybatis">MyBatis</span>
+                    <span class="chip chip-sql">SQL Tuning</span>
                 </div>
             </div>
 
             <!-- 기술 스택 카드 3: Frontend -->
             <div class="bento-card">
-                <div class="card-label">03 / FRONTEND</div>
+                <div class="card-label">Frontend</div>
                 <h3>Web Client</h3>
                 <div class="chip-group">
-                    <span class="chip">HTML5</span>
-                    <span class="chip">CSS3</span>
-                    <span class="chip">JavaScript (ES6+)</span>
-                    <span class="chip">Fetch / AJAX</span>
+                    <span class="chip chip-html">HTML5</span>
+                    <span class="chip chip-css">CSS3</span>
+                    <span class="chip chip-js">JavaScript (ES6+)</span>
+                    <span class="chip chip-ajax">Fetch / AJAX</span>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Projects 섹션 (Spring API에서 동적으로 로드) -->
+    <!-- Engineering Principles (개발 원칙) 섹션 -->
+    <section id="principles" class="principles-section">
+        <div class="section-header">
+            <h2>Engineering Principles</h2>
+        </div>
+        <div class="principles-grid">
+            <div class="bento-card principle-card">
+                <span class="principle-num">01</span>
+                <h3>데이터 정합성과 트랜잭션</h3>
+                <p>
+                    결제·예약·환불처럼 상태가 맞물리는 비즈니스 로직에서는 단일 쿼리 성공보다 전체 흐름의 원자성을 우선합니다.
+                    DB 제약조건과 트랜잭션 경계를 명확히 설계해 예외 상황에서도 데이터가 어긋나지 않도록 관리합니다.
+                </p>
+            </div>
+            <div class="bento-card principle-card">
+                <span class="principle-num">02</span>
+                <h3>권한 분리와 예외 방어</h3>
+                <p>
+                    일반 사용자와 관리자의 접근 경계를 서버 단에서 엄격히 제어합니다.
+                    세션 만료나 비정상 요청이 발생해도 빈 화면이나 오류 페이지 대신 안전한 경로로 유도하는 방어적 로직을 지향합니다.
+                </p>
+            </div>
+            <div class="bento-card principle-card">
+                <span class="principle-num">03</span>
+                <h3>직관적인 구조와 읽기 쉬운 코드</h3>
+                <p>
+                    과도한 추상화보다 팀원 누구나 흐름을 바로 파악할 수 있는 명확한 MVC 계층 분리를 선호합니다.
+                    화면은 불필요한 장식을 덜어내고, 비동기 통신(AJAX)을 활용해 끊김 없는 사용자 경험을 구현합니다.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects 섹션 -->
     <section id="projects" class="projects-section">
         <div class="section-header">
-            <div>
-                <div class="card-label">SELECTED WORKS</div>
-                <h2>Projects</h2>
-            </div>
+            <h2>Projects</h2>
             <div class="filter-tabs" id="filter-tabs">
                 <button class="filter-btn active" data-filter="ALL">전체</button>
                 <button class="filter-btn" data-filter="Spring">Spring</button>
@@ -107,14 +156,12 @@
             </div>
         </div>
 
-        <!-- JS가 /api/projects 데이터를 받아 카드를 생성하는 영역 -->
         <div id="project-container" class="project-grid"></div>
     </section>
 
     <!-- Contact 섹션 -->
     <section id="contact" class="contact-section">
         <div class="bento-card contact-card">
-            <div class="card-label">GET IN TOUCH</div>
             <h2>함께 성장할 팀을 찾고 있습니다.</h2>
             <p>새로운 기술 학습과 협업에 열려 있습니다. 편하게 연락해 주세요.</p>
             <div class="contact-links">
@@ -126,8 +173,144 @@
 </main>
 
 <footer class="footer">
-    <p>© 2026 mcson.dev · Built with Spring Boot & Vanilla JS</p>
+    <p>© 2026 mcson.dev</p>
 </footer>
+
+<!-- 자비스(HUD) 스타일 멀티 패널 프로필 오버레이 -->
+<div id="profile-modal" class="modal-overlay" aria-hidden="true">
+    <button id="close-modal-btn" class="modal-close" aria-label="닫기">&times;</button>
+
+    <div class="hud-container" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <!-- 왼쪽 위성 패널 2개 -->
+        <div class="hud-column hud-left">
+            <div class="hud-panel panel-1">
+                <div class="hud-label">01 / EDUCATION & BACKGROUND</div>
+                <h4>학력 및 교육 이력</h4>
+                <ul class="hud-list">
+                    <li>
+                        <strong>AI활용 풀스택 부트캠프(자바,파이썬,플러터) 과정 수료</strong>
+                        <span>2026.08 - 2027.03 · Java, Spring MVC/Boot, Oracle, MySQL, JS</span>
+                    </li>
+                    <li>
+                        <strong>한국대학교 재학 / 컴퓨터과학과</strong>
+                        <span>2026.08 - 현재</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="hud-panel panel-2">
+                <div class="hud-label">02 / CORE STRENGTHS</div>
+                <h4>개발 강점 및 문제 해결</h4>
+                <ul class="hud-list">
+                    <li>
+                        <strong>관리자 대시보드 & 정산 프로세스 설계</strong>
+                        <span>계좌이체 입금 확인, 예약 승인·환불 상태 제어, 강사 정산 테이블 정규화</span>
+                    </li>
+                    <li>
+                        <strong>세션 보안 및 인터셉터 분기 처리</strong>
+                        <span>권한별 접근 제어 및 세션 만료 시 자동 리다이렉트 흐름 구현</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 중앙 메인 아이덴티티 패널 -->
+        <div class="hud-panel hud-center">
+            <div class="hud-center-badge">IDENTITY PROFILE</div>
+            <div class="hud-photo-frame">
+                <img src="images/profile.jpg" alt="손명찬 프로필 사진" class="hud-profile-img">
+            </div>
+            <h2 id="modal-title">손명찬</h2>
+            <p class="hud-role">Web Full-Stack Developer</p>
+
+            <div class="hud-meta-grid">
+                <div><span>BIRTH</span>2004. 01. 01 (만 22세)</div>
+                <div><span>LOCATION</span>인천광역시</div>
+                <div><span>EMAIL</span>myeongchanson@naver.com</div>
+                <div><span>GITHUB</span>github.com/mcson3</div>
+            </div>
+
+            <div class="hud-bio">
+                <p>
+                    사용자 화면부터 데이터베이스 설계까지 웹 서비스의 전체 흐름을 이해하는 신입 풀스택 개발자입니다.
+                    눈에 보이는 화면만큼 보이지 않는 서버의 안정성과 데이터 정합성을 중요하게 생각하며,
+                    매일 배운 기술을 실제 코드로 검증하며 성장하고 있습니다.
+                </p>
+            </div>
+        </div>
+
+        <!-- 오른쪽 위성 패널 2개 -->
+        <div class="hud-column hud-right">
+            <div class="hud-panel panel-3">
+                <div class="hud-label">03 / CERTIFICATIONS & GOALS</div>
+                <h4>자격증 및 성장 목표</h4>
+                <ul class="hud-list">
+                    <li>
+                        <strong>정보처리기사 준비 중</strong>
+                        <span>CS 기초와 데이터베이스 설계 역량 검증을 위한 자격 취득 진행 중</span>
+                    </li>
+                    <li>
+                        <strong>SQLD 준비 중</strong>
+                        <span>데이터 모델링 및 SQL 최적화·쿼리 튜닝 역량 강화를 위한 자격 취득 준비 중</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="hud-panel panel-4">
+                <div class="hud-label">04 / WORKFLOW & TOOLS</div>
+                <h4>개발 환경 및 협업 방식</h4>
+                <ul class="hud-list">
+                    <li>
+                        <strong>개발 도구 및 버전 관리</strong>
+                        <span>IntelliJ IDEA Ultimate, VS Code, Git / GitHub 브랜치 기반 협업</span>
+                    </li>
+                    <li>
+                        <strong>설계 우선 개발 습관</strong>
+                        <span>요구사항 정의서와 ERD 모델링 선행 후 MVC 계층별 단위 테스트 진행</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 프로젝트 상세 모달 팝업 -->
+<div id="project-modal" class="modal-overlay" aria-hidden="true">
+    <button id="close-project-modal-btn" class="modal-close" aria-label="닫기">&times;</button>
+
+    <div class="project-modal-content" role="dialog" aria-modal="true" aria-labelledby="pm-title">
+        <div class="pm-header">
+            <div class="pm-meta-top">
+                <span id="pm-category" class="pm-badge"></span>
+                <span id="pm-period" class="pm-period"></span>
+            </div>
+            <h2 id="pm-title"></h2>
+            <p id="pm-summary" class="pm-summary"></p>
+            <div id="pm-tags" class="chip-group"></div>
+        </div>
+
+        <div class="pm-body">
+            <div class="pm-section">
+                <h4>01 / 담당 핵심 모듈 및 구현 내용</h4>
+                <ul id="pm-features" class="pm-list"></ul>
+            </div>
+
+            <div class="pm-section">
+                <h4>02 / 데이터베이스 설계 (ERD 핵심 테이블)</h4>
+                <div id="pm-db" class="pm-db-grid"></div>
+            </div>
+
+            <div class="pm-section">
+                <h4>03 / 트러블슈팅 (문제 해결 과정)</h4>
+                <div id="pm-trouble-box" class="pm-trouble-card"></div>
+            </div>
+        </div>
+
+        <div class="pm-footer">
+            <a id="pm-github-link" href="#" target="_blank" class="btn btn-primary">GitHub 저장소 열기 ↗</a>
+        </div>
+    </div>
+</div>
 
 <script src="js/app.js"></script>
 </body>
