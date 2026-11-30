@@ -139,13 +139,14 @@ body {
     display: flex;
     align-items: center;
     gap: 18px;
-    padding-top: 8px;
+    padding-top: 24px;
+    padding-left: 8px;
     margin-bottom: 20px;
 }
 
 .profile-img {
-    width: 82px;
-    height: 82px;
+    width: 96px;
+    height: 96px;
     border-radius: 50%;
     object-fit: cover;
     border: 1px solid rgba(255, 255, 255, 0.18);
@@ -159,23 +160,24 @@ body {
 }
 
 .profile-name {
-    font-size: 1.35rem;
+    font-size: 1.55rem;
     font-weight: 700;
     letter-spacing: -0.4px;
-    margin-bottom: 4px !important;
+    margin-bottom: 5px !important;
 }
 
 .profile-age {
-    font-size: 0.85rem;
+    font-size: 0.92rem;
     font-weight: 400;
     color: var(--text-sub);
     margin-left: 4px;
 }
 
 .profile-role {
-    font-size: 0.85rem;
+    font-size: 0.94rem;
     color: var(--accent);
     font-weight: 500;
+    line-height: 1.4;
 }
 
 .profile-info-list {
@@ -626,9 +628,7 @@ body {
     font-size: 0.82rem;
 }
 
-/* =========================================================
-   자비스(HUD) 스타일 멀티 패널 프로필 오버레이
-   ========================================================= */
+/* 멀티 패널 프로필 오버레이 */
 .modal-overlay {
     position: fixed;
     inset: 0;
@@ -720,7 +720,7 @@ body {
     border-color: rgba(125, 211, 252, 0.35);
 }
 
-/* HUD 미세 코너 하이라이트 라인 (자비스 감성) */
+/* HUD 미세 코너 하이라이트 라인 */
 .hud-panel::before,
 .hud-panel::after {
     content: "";
