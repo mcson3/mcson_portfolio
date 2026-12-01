@@ -210,20 +210,33 @@ document.addEventListener('DOMContentLoaded', () => {
                 );
                 renderProjects(filtered);
             }
+            // 새로 그려진 카드들에도 "스르륵 나타나는" 애니메이션 붙이기
+            initScrollReveal();
         });
     });
 
     // 3. 이메일 클립보드 복사
     if (copyEmailBtn) {
-        copyEmailBtn.addEventListener('click', () => {
-            const email = copyEmailBtn.dataset.email;
-            navigator.clipboard.writeText(email).then(() => {
-                const originalText = copyEmailBtn.textContent;
-                copyEmailBtn.textContent = '복사 완료 ✓';
-                setTimeout(() => {
-                    copyEmailBtn.textContent = originalText;
-                }, 2000);
-            });
+        // async: 이 함수 안에서 "기다리기(await)"를 쓸 수 있게 해주는 표시예요.
+        copyEmailBtn.addEventListener('click', async () => {
+            const email = copyEmailBtn.dataset.email; // 버튼에 적어둔 이메일 주소를 꺼내요
+
+            try {
+                // 복사를 시도하고, 끝날 때까지 기다려요(await).
+                await navigator.clipboard.writeText(email);
+            } catch (error) {
+                // 복사가 안 되는 환경이면 여기로 와요.
+                // 대신 작은 창에 주소를 보여줘서 직접 복사할 수 있게 해요.
+                window.prompt('아래 주소를 복사하세요', email);
+                return; // 여기서 끝내요 (아래의 '복사 완료' 글자는 바꾸지 않아요)
+            }
+
+            // 복사가 성공했을 때만 버튼 글자를 잠깐 바꿔요.
+            const originalText = copyEmailBtn.textContent;
+            copyEmailBtn.textContent = '복사 완료 ✓';
+            setTimeout(() => {
+                copyEmailBtn.textContent = originalText; // 2초 뒤에 원래 글자로 되돌려요
+            }, 2000);
         });
     }
 
@@ -309,12 +322,6 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     };
-
     initScrollReveal();
-
-    filterButtons.forEach(btn => {
-        btn.addEventListener('click', () => {
-            initScrollReveal();
-        });
-    });
+    
 });
