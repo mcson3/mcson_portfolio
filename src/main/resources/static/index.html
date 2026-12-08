@@ -37,15 +37,18 @@
                 <div class="profile-top">
                     <img src="images/profile.jpg" alt="손명찬 프로필 사진" class="profile-img">
                     <div>
-                        <h3 class="profile-name">손명찬 <span class="profile-age">만 76세</span></h3>
-                        <p class="profile-role">Web Full-Stack Developer</p>
+                        <h3 class="profile-name">
+                            <span id="card-name">손명찬</span>
+                            <span id="card-age" class="profile-age"></span>
+                        </h3>
+                        <p id="card-role" class="profile-role">Web Full-Stack Developer</p>
                     </div>
                 </div>
                 <ul class="profile-info-list">
-                    <li><span>생년월일</span> 1950. 06. 25</li>
-                    <li><span>거주지</span> 서울특별시</li>
-                    <li><span>교육/전공</span> 풀스택 웹 개발 과정 수료</li>
-                    <li><span>이메일</span> myeongchanson@naver.com</li>
+                    <li><span>생년월일</span> <strong id="card-birth" style="font-weight: 400;"></strong></li>
+                    <li><span>거주지</span> <strong id="card-location" style="font-weight: 400;"></strong></li>
+                    <li><span>교육/전공</span> <strong id="card-education" style="font-weight: 400;"></strong></li>
+                    <li><span>이메일</span> <strong id="card-email" style="font-weight: 400;"></strong></li>
                 </ul>
             </div>
 
@@ -230,13 +233,13 @@
                 <img src="images/profile.jpg" alt="손명찬 프로필 사진" class="hud-profile-img">
             </div>
             <h2 id="modal-title">손명찬</h2>
-            <p class="hud-role">Web Full-Stack Developer</p>
+            <p id="hud-role" class="hud-role">Web Full-Stack Developer</p>
 
             <div class="hud-meta-grid">
-                <div><span>BIRTH</span>1950. 06. 25 (만 76세)</div>
-                <div><span>LOCATION</span>인천광역시</div>
-                <div><span>EMAIL</span>myeongchanson@naver.com</div>
-                <div><span>GITHUB</span>github.com/mcson3</div>
+                <div><span>BIRTH</span><strong id="hud-birth" style="font-weight: 400;"></strong></div>
+                <div><span>LOCATION</span><strong id="hud-location" style="font-weight: 400;"></strong></div>
+                <div><span>EMAIL</span><strong id="hud-email" style="font-weight: 400;"></strong></div>
+                <div><span>GITHUB</span><strong id="hud-github" style="font-weight: 400;"></strong></div>
             </div>
 
             <div class="hud-bio">

@@ -1,7 +1,60 @@
 document.addEventListener('DOMContentLoaded', () => {
+    // 0. 프로필 데이터 통합 관리 및 만 나이 자동 계산
+    const profileData = {
+        name: "손명찬",
+        role: "Web Full-Stack Developer",
+        birthYear: 1950,   // 본인 출생연도(예: 2004)로 변경
+        birthMonth: 6,     // 출생월 (1~12)
+        birthDay: 25,      // 출생일 (1~31)
+        location: "서울특별시", // 메인 카드와 HUD 모달에 공통 반영
+        education: "풀스택 웹 개발 과정 수료",
+        email: "myeongchanson@naver.com",
+        github: "github.com/mcson3"
+    };
+
+    const calculateKoreanAge = (year, month, day) => {
+        const today = new Date();
+        let age = today.getFullYear() - year;
+        const monthDiff = (today.getMonth() + 1) - month;
+        if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < day)) {
+            age--;
+        }
+        return age;
+    };
+
+    const padZero = (num) => String(num).padStart(2, '0');
+    const formattedBirth = `${profileData.birthYear}. ${padZero(profileData.birthMonth)}. ${padZero(profileData.birthDay)}`;
+    const currentAge = calculateKoreanAge(profileData.birthYear, profileData.birthMonth, profileData.birthDay);
+
+    // 메인 프로필 카드 반영
+    document.getElementById('card-name').textContent = profileData.name;
+    document.getElementById('card-age').textContent = `만 ${currentAge}세`;
+    document.getElementById('card-role').textContent = profileData.role;
+    document.getElementById('card-birth').textContent = formattedBirth;
+    document.getElementById('card-location').textContent = profileData.location;
+    document.getElementById('card-education').textContent = profileData.education;
+    document.getElementById('card-email').textContent = profileData.email;
+
+    // HUD 모달 오버레이 동기화
+    document.getElementById('modal-title').textContent = profileData.name;
+    document.getElementById('hud-role').textContent = profileData.role;
+    document.getElementById('hud-birth').textContent = `${formattedBirth} (만 ${currentAge}세)`;
+    document.getElementById('hud-location').textContent = profileData.location;
+    document.getElementById('hud-email').textContent = profileData.email;
+    document.getElementById('hud-github').textContent = profileData.github;
+
     const container = document.getElementById('project-container');
     const filterButtons = document.querySelectorAll('.filter-btn');
     const copyEmailBtn = document.getElementById('copy-email-btn');
+
+    // Contact 섹션 이메일 버튼도 자동 연동
+    if (copyEmailBtn) {
+        copyEmailBtn.dataset.email = profileData.email;
+    }
+    const mailtoLink = document.querySelector('.contact-links a[href^="mailto:"]');
+    if (mailtoLink) {
+        mailtoLink.href = `mailto:${profileData.email}`;
+    }
 
     const allProjects = [
         {
